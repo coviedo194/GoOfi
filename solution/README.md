@@ -67,17 +67,18 @@ La solución incluye el paquete de la Code App. Tras importarla:
 
 ### 5. Variables de entorno
 
-La solución define tres variables que conviene ajustar en cada entorno:
+La solución define cuatro variables que conviene ajustar en cada entorno:
 
 | Variable | Para qué sirve |
 |----------|----------------|
 | `ovg_GOF_UrlCanvasApp` | URL de la app que se incluye en los mensajes de Teams. **Hay que rellenarla** con la URL de reproducción de la app en tu entorno (el valor por defecto es una plantilla). |
 | `ovg_GOF_Hora` | Hora (`00`–`23`, con cero delante: `09`) a la que se envía el recordatorio diario por Teams. Por defecto, `17`. |
 | `ovg_GOF_EmailNotificacionErrores` | Texto con una o varias direcciones separadas por `;` para recibir los errores de los flujos. No tiene destinatario predeterminado: configura el **valor actual** en cada entorno, por ejemplo `operaciones@example.com;soporte@example.com`. |
+| `ovg_GOF_EmailsExcluidosNotificaciones` | Texto con los correos, separados por `;`, de las personas que **no** reciben el recordatorio diario personal por Teams. Lo gestiona un administrador; no es configurable desde la app. El valor predeterminado `;` no excluye a nadie. La comparación ignora mayúsculas y espacios, y exige el correo completo. No afecta al aviso de apertura del chat grupal de la oficina ni a la aparición de esas personas en los listados. |
 
 Ajustables desde **Soluciones** → `GoOfi` → **Variables de entorno**.
 
-Al cambiar los destinatarios, guarda el flujo `(GOF) Notificar error de flujo` o desactívalo y actívalo para que Power Automate actualice el parámetro de la variable. Los destinatarios de desarrollo no deben utilizarse como valor predeterminado ni incluirse como valor actual en el paquete distribuible.
+Al cambiar el valor de una variable, guarda el flujo que la usa o desactívalo y actívalo para que Power Automate actualice su parámetro: `(GOF) Notificar error de flujo` para los destinatarios de errores y `(GOF) Recordatorio avisos` para las exclusiones. Los destinatarios de desarrollo no deben utilizarse como valor predeterminado ni incluirse como valor actual en el paquete distribuible.
 
 > ℹ️ La creación automática de avisos (`GOFCrearavisosxreglas`) se ejecuta a una hora fija definida en el propio flujo y no depende de `ovg_GOF_Hora`.
 

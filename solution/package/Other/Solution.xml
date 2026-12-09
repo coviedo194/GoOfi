@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ImportExportXml version="9.2.26103.165" SolutionPackageVersion="9.2" languagecode="3082" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26103.165" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26103.00165">
+<ImportExportXml version="9.2.26111.159" SolutionPackageVersion="9.2" languagecode="3082" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26111.159" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26111.00159">
   <SolutionManifest>
     <UniqueName>OVIGIGOF</UniqueName>
     <LocalizedNames>
@@ -8,7 +8,7 @@
     <Descriptions>
       <Description description="&#xA;Publicador&#xA;Ovigi&#xA;Revisión&#xA;No&#xA;Descripción&#xA;OVIGIGOF — Coordina la presencialidad en la oficina entre compañeros remotos (eventos, avisos y oficinas). Repositorio: https://github.com/coviedo194/GoOfi Documentación: https://github.com/coviedo194/GoOfi/blob/master/README.md" languagecode="3082" />
     </Descriptions>
-    <Version>1.0.0.21</Version>
+    <Version>1.0.0.25</Version>
     <Managed>0</Managed>
     <Publisher>
       <UniqueName>Ovigi</UniqueName>

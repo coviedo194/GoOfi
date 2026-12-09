@@ -46,6 +46,14 @@
             "schemaName": "ovg_GOF_Hora",
             "description": "Hora local de envío de las notificaciones. Valor entero entre 0 y 23"
           }
+        },
+        "GOF_EmailsExcluidosNotificaciones (ovg_GOF_EmailsExcluidosNotificaciones)": {
+          "defaultValue": ";",
+          "type": "String",
+          "metadata": {
+            "schemaName": "ovg_GOF_EmailsExcluidosNotificaciones",
+            "description": "Correos excluidos de la notificación diaria personal, separados por ;"
+          }
         }
       },
       "triggers": {
@@ -648,7 +656,7 @@
                         "HayUsuariosQueNotificar": {
                           "actions": {
                             "loopUsers": {
-                              "foreach": "@outputs('GetUsers')?['body/value']",
+                              "foreach": "@body('FiltrarUsuariosExcluidos')",
                               "actions": {
                                 "Publicar_mensaje_en_un_chat_o_canal": {
                                   "runAfter": {},
@@ -679,7 +687,7 @@
                             }
                           },
                           "runAfter": {
-                            "GetUsers": [
+                            "FiltrarUsuariosExcluidos": [
                               "Succeeded"
                             ]
                           },
@@ -687,7 +695,7 @@
                             "and": [
                               {
                                 "greater": [
-                                  "@length(outputs('GetUsers')?['body/value'])",
+                                  "@length(body('FiltrarUsuariosExcluidos'))",
                                   0
                                 ]
                               }
@@ -697,6 +705,19 @@
                             "operationMetadataId": "73e2b29c-cacd-4b1d-b671-13def2ef9942"
                           },
                           "type": "If"
+                        },
+                        "FiltrarUsuariosExcluidos": {
+                          "runAfter": {
+                            "GetUsers": [
+                              "Succeeded"
+                            ]
+                          },
+                          "type": "Query",
+                          "description": "quitar las personas indicadas por el administrador en la variable de entorno GOF_EmailsExcluidosNotificaciones",
+                          "inputs": {
+                            "from": "@outputs('GetUsers')?['body/value']",
+                            "where": "@not(contains(toLower(concat(';', replace(coalesce(parameters('GOF_EmailsExcluidosNotificaciones (ovg_GOF_EmailsExcluidosNotificaciones)'), ''), ' ', ''), ';')), toLower(concat(';', item()?['internalemailaddress'], ';'))))"
+                          }
                         }
                       },
                       "runAfter": {

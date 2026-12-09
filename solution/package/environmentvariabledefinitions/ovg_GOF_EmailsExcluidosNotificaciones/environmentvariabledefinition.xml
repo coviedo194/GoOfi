@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="ovg_GOF_EmailsExcluidosNotificaciones">
+  <defaultvalue>;</defaultvalue>
+  <description default="Correos de las personas excluidas de la notificación diaria personal de GoOfi por Teams, separados por ;. El valor predeterminado ; no excluye a nadie. Configurar el valor actual en cada entorno.">
+    <label description="Correos de las personas excluidas de la notificación diaria personal de GoOfi por Teams, separados por ;. El valor predeterminado ; no excluye a nadie. Configurar el valor actual en cada entorno." languagecode="3082" />
+  </description>
+  <displayname default="GOF_EmailsExcluidosNotificaciones">
+    <label description="GOF_EmailsExcluidosNotificaciones" languagecode="3082" />
+  </displayname>
+  <introducedversion>1.0.0.25</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

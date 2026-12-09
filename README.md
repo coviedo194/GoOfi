@@ -29,7 +29,7 @@ Un permiso de apertura desactivado o vacío cuenta como «sin llave».
 ### Automatizaciones (Power Automate)
 
 - 🤖 **Creación de avisos por reglas** (`GOFCrearavisosxreglas`): cada día laborable genera los avisos de los próximos días según los días fijos de cada persona, sin duplicar los existentes.
-- 🔔 **Recordatorio diario por Teams** (`GOFRecordatorioavisos`): a la hora configurada, cada persona recibe quién va el siguiente día laborable, los avisos creados hoy y los eventos previstos.
+- 🔔 **Recordatorio diario por Teams** (`GOFRecordatorioavisos`): a la hora configurada, cada persona recibe quién va el siguiente día laborable, los avisos creados hoy y los eventos previstos. No es configurable por cada persona; solo un administrador puede excluir a alguien mediante la variable de entorno `ovg_GOF_EmailsExcluidosNotificaciones`.
 - 🔑 **Alerta de apertura de oficina**: si para el siguiente día laborable no va nadie, o no va nadie **con permiso para abrir** (llave, código de alarma…), se publica un aviso en el chat de grupo de Teams de esa oficina.
 
 ### Para administradores (app *GoOfi - Admin*)
@@ -79,15 +79,15 @@ Este repo tiene dos partes; entra en la que necesites:
 │   │   ├── CanvasApps/           paquete de la Code App
 │   │   ├── Entities/             tablas (oficina, aviso, evento, asistente, usuario)
 │   │   ├── Roles/                GOF-Usuarios, GOF-Administradores
-│   │   ├── Workflows/            GOFCrearavisosxreglas, GOFRecordatorioavisos
+│   │   ├── Workflows/            GOFCrearavisosxreglas, GOFRecordatorioavisos, GOFNotificarerrordeflujo
 │   │   └── ...
 │   └── scripts/                  regenerate-solution.ps1
 │
 └── code-app/                  ← 👩‍💻 desarrollo
     ├── README.md                 "Cómo contribuir"
     ├── package.json
-    ├── power.config.json
-    └── src/                      components/, hooks/, utils/, generated/
+    ├── power.config.example.json
+    └── src/                      components/, hooks/, services/, utils/, generated/
 ```
 
 ## 🔮 Próximos pasos
