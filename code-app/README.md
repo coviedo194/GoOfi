@@ -8,7 +8,7 @@ Esta carpeta contiene el **código fuente** de GoOfi: una Power Apps Code App co
 
 ### Requisitos
 
-- **Node.js ≥ 20** (recomendado LTS).
+- **Node.js 22 o superior** (`pa app add data-source` no admite versiones anteriores).
 - **Power Platform CLI (`pac`)** instalado y autenticado en el entorno donde vas a desplegar.
   ```bash
   pac auth create --environment <environmentId>
@@ -32,7 +32,7 @@ Por defecto abre `http://localhost:3000`. El valor `localAppUrl` en `power.confi
 |--------|----------|
 | `npm run dev` | Levanta Vite en modo desarrollo. |
 | `npm run build` | Compila TypeScript (`tsc -b`) y genera el bundle de producción en `dist/`. |
-| `npm run build-push` | Incrementa el parche de la versión, compila y ejecuta `npx --no-install pa app push` para desplegar en tu entorno. No crea commits ni tags. |
+| `npm run build-push` | Ejecuta `npm run lint` y, si no hay errores, incrementa el parche de la versión, compila y ejecuta `npx --no-install pa app push` para desplegar en tu entorno. No crea commits ni tags. |
 | `npm run build-push-regeneratesolution` | Ejecuta `build-push` y, solo si termina correctamente, regenera la solución usando `GOOFI_PAC_PROFILE` de `.env`. Requiere PowerShell 7+ y `pac`; no crea commits ni tags. |
 | `npm run lint` | Pasa ESLint sobre el código. |
 | `npm run preview` | Sirve `dist/` para revisión local. |
@@ -108,8 +108,8 @@ la fecha y el commit. El sufijo `-dirty` indica que había cambios sin commitear
 en ese caso, el commit es solo la referencia base, no una identificación exacta
 del código compilado. En desarrollo, la fecha corresponde al inicio de Vite.
 
-`npm run build` no incrementa la versión. `npm run build-push` la incrementa antes
-de compilar: desde `1.0.0`, el siguiente despliegue será `1.0.1`. También actualiza
+`npm run build` no incrementa la versión. `npm run build-push` pasa primero el lint
+(si falla, no cambia la versión) y la incrementa antes de compilar: desde `1.0.0`, el siguiente despliegue será `1.0.1`. También actualiza
 `package-lock.json`. Si falla la compilación o la subida, la versión incrementada
 permanece en los manifiestos; para reintentar sin otro incremento:
 
@@ -141,13 +141,11 @@ code-app/
 │   ├── components/           ← componentes de UI (WeekView, MiniCalendar, dialogs...)
 │   ├── generated/            ← modelos y servicios Dataverse (autogenerados, no editar)
 │   ├── hooks/                ← hooks propios (useThemePreference)
+│   ├── services/             ← lógica sobre los servicios generados
 │   └── utils/                ← helpers (dateUtils, etc.)
 ```
 
 > Las instrucciones para agentes de IA están en el [`AGENTS.md`](../AGENTS.md) de la raíz del repo.
-
-> El script para regenerar la solución ya no vive aquí: está en
-> [`../solution/scripts/regenerate-solution.ps1`](../solution/scripts/regenerate-solution.ps1).
 
 ## 🤝 Contribuir
 

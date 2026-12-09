@@ -137,6 +137,8 @@ export function WeekView({ themePreference, isDarkTheme, onThemePreferenceChange
   const [togglingAttendance, setTogglingAttendance] = useState<Set<string>>(new Set());
   // Formulario de creación/edición de evento
   const [formDialogOpen, setFormDialogOpen] = useState(false);
+  // Cambia en cada apertura para montar el formulario con su estado inicial
+  const [formDialogKey, setFormDialogKey] = useState(0);
   const [formMode, setFormMode] = useState<'create' | 'edit'>('create');
   const [editingEvent, setEditingEvent] = useState<Ovg_eventoparagofs | null>(null);
   const [preSelectedDate, setPreSelectedDate] = useState<Date | undefined>(undefined);
@@ -149,6 +151,12 @@ export function WeekView({ themePreference, isDarkTheme, onThemePreferenceChange
   const [userDiasAvisosAuto, setUserDiasAvisosAuto] = useState<number[]>([]);
   // Modal de Configuraciones (oficina + días)
   const [settingsOpen, setSettingsOpen] = useState(false);
+  // Cambia en cada apertura para montar Configuración con los valores actuales
+  const [settingsKey, setSettingsKey] = useState(0);
+  const openSettings = () => {
+    setSettingsKey(k => k + 1);
+    setSettingsOpen(true);
+  };
   
   // Calculamos los 5 días de la semana
   const weekDays = getWeekDays(currentMonday);
@@ -528,6 +536,7 @@ export function WeekView({ themePreference, isDarkTheme, onThemePreferenceChange
     setEditingEvent(null);
     setFormMode('create');
     setPreSelectedDate(date);
+    setFormDialogKey(k => k + 1);
     setFormDialogOpen(true);
   };
 
@@ -535,6 +544,7 @@ export function WeekView({ themePreference, isDarkTheme, onThemePreferenceChange
   const openEditEventForm = (evento: Ovg_eventoparagofs) => {
     setEditingEvent(evento);
     setFormMode('edit');
+    setFormDialogKey(k => k + 1);
     setFormDialogOpen(true);
   };
 
@@ -803,7 +813,7 @@ export function WeekView({ themePreference, isDarkTheme, onThemePreferenceChange
           <Button
             icon={<SettingsRegular />}
             appearance="subtle"
-            onClick={() => setSettingsOpen(true)}
+            onClick={openSettings}
             title="Configuraciones"
             aria-label="Abrir configuraciones"
             className="settings-button"
@@ -1053,6 +1063,7 @@ export function WeekView({ themePreference, isDarkTheme, onThemePreferenceChange
 
       {/* Modal de formulario (crear/editar) */}
       <EventFormDialog
+        key={formDialogKey}
         open={formDialogOpen}
         isEdit={formMode === 'edit'}
         evento={editingEvent}
@@ -1064,6 +1075,7 @@ export function WeekView({ themePreference, isDarkTheme, onThemePreferenceChange
 
       {/* Modal de Configuraciones (oficina + días de avisos automáticos) */}
       <SettingsDialog
+        key={settingsKey}
         open={settingsOpen}
         currentUserId={currentUserId}
         currentOfficeId={userOfficeId}
@@ -1115,7 +1127,7 @@ export function WeekView({ themePreference, isDarkTheme, onThemePreferenceChange
             </DialogContent>
             <DialogActions>
               {officeSetupStatus === 'office-required' ? (
-                <Button appearance="primary" onClick={() => setSettingsOpen(true)}>
+                <Button appearance="primary" onClick={openSettings}>
                   Configurar mi oficina
                 </Button>
               ) : (

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef } from 'react';
 import {
   Dialog,
   DialogSurface,
@@ -18,7 +18,6 @@ import {
 import { SaveRegular, DismissRegular } from '@fluentui/react-icons';
 import type { Ovg_eventoparagofs, Ovg_eventoparagofsBase } from '../generated/models/Ovg_eventoparagofsModel';
 import { Ovg_eventoparagofsService } from '../generated/services/Ovg_eventoparagofsService';
-import { toISODateString } from '../utils/dateUtils';
 import './EventFormDialog.css';
 
 interface EventFormDialogProps {
@@ -160,15 +159,6 @@ export function EventFormDialog({
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const endTimeManuallyEdited = useRef(false);
-
-  // Resetea el formulario cuando se abre
-  useEffect(() => {
-    if (!open) return;
-
-    setError(null);
-    setForm(getInitialState(evento, defaultOfficeId, preSelectedDate));
-    endTimeManuallyEdited.current = false;
-  }, [open, evento, defaultOfficeId, preSelectedDate]);
 
   const handleChange = (field: keyof FormState, value: string) => {
     setForm(prev => ({ ...prev, [field]: value }));
@@ -315,13 +305,3 @@ export function EventFormDialog({
     </Dialog>
   );
 }
-
-// Helper para uso externo: convierte un Date a formato de input datetime-local
-export function getDefaultStartForDate(date: Date): string {
-  const d = new Date(date);
-  d.setHours(8, 0, 0, 0);
-  return d.toISOString();
-}
-
-// Re-exportamos para quien quiera crear eventos a partir de una fecha
-export { toISODateString };

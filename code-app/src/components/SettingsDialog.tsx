@@ -79,15 +79,10 @@ export function SettingsDialog({
   const [saving, setSaving] = useState<'office' | 'dias' | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // Al abrir, recargar oficinas y sincronizar estado con los valores actuales
+  // Al abrir, recargar oficinas. El estado del diálogo parte de los valores
+  // actuales porque el padre lo vuelve a montar (key) en cada apertura.
   useEffect(() => {
     if (!open) return;
-
-    setError(null);
-    setSelectedOfficeId(currentOfficeId);
-    setSelectedDias(currentDias);
-    setInitialOfficeId(currentOfficeId);
-    setInitialDias(currentDias);
 
     async function loadOficinas() {
       setLoadingOficinas(true);
@@ -105,7 +100,7 @@ export function SettingsDialog({
       }
     }
     void loadOficinas();
-  }, [open, currentOfficeId, currentDias]);
+  }, [open]);
 
   // Persiste el cambio de oficina en systemuser
   const persistOffice = async (newOfficeId: string | null) => {
